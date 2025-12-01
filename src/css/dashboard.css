@@ -1,0 +1,12 @@
+.card {
+    margin-bottom: 20px;
+}
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+#upload-status {
+    margin-top: 15px;
+}

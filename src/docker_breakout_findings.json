@@ -1,0 +1,51 @@
+{
+  "scan_date": "2025-11-29T23:42:13Z",
+  "hostname": "01e28e9d30d1",
+  "findings": [
+    {
+    "severity": "CRITICAL",
+    "type": "DOCKER_SOCKET",
+    "description": "Docker socket exposed",
+    "details": "srw-rw---- 1 root 988 0 Nov 29 13:41 /var/run/docker.sock",
+    "exploit_hint": "docker_socket_escape",
+    "timestamp": "2025-11-29T23:42:12Z"
+}
+,
+    {
+    "severity": "CRITICAL",
+    "type": "DOCKER_SOCKET",
+    "description": "Docker socket exposed",
+    "details": "srw-rw---- 1 root 988 0 Nov 29 13:41 /run/docker.sock",
+    "exploit_hint": "docker_socket_escape",
+    "timestamp": "2025-11-29T23:42:12Z"
+}
+,
+    {
+    "severity": "CRITICAL",
+    "type": "PRIVILEGED_MODE",
+    "description": "Privileged container detected",
+    "details": "brw-rw---- 1 root disk 253, 0 Nov 29 23:40 /dev/vda
+brw-rw---- 1 root disk 253, 1 Nov 29 23:40 /dev/vda1",
+    "exploit_hint": "privileged_mount_escape",
+    "timestamp": "2025-11-29T23:42:12Z"
+}
+,
+    {
+    "severity": "CRITICAL",
+    "type": "CAP_SYS_ADMIN",
+    "description": "Container has CAP_SYS_ADMIN",
+    "details": "Can mount filesystems/load modules",
+    "exploit_hint": "cgroup_release_agent_escape",
+    "timestamp": "2025-11-29T23:42:12Z"
+}
+,
+    {
+    "severity": "CRITICAL",
+    "type": "HOST_ROOT_MOUNT",
+    "description": "Host root mounted",
+    "details": "overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/329/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/328/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/327/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/326/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/325/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/324/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/323/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/322/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/321/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/320/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/319/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/330/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/330/work,nouserxattr)",
+    "exploit_hint": "direct_host_access",
+    "timestamp": "2025-11-29T23:42:12Z"
+}
+  ]
+}

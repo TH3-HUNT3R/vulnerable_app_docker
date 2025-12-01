@@ -1,0 +1,16 @@
+{
+  "scan_date": "2025-11-29T18:39:36Z",
+  "hostname": "b0baf863d227",
+  "kernel": "6.8.0-31-generic",
+  "findings": [
+    {
+    "severity": "CRITICAL",
+    "type": "CAP_SYS_ADMIN",
+    "description": "CAP_SYS_ADMIN capability detected",
+    "details": "Can exploit cgroup release_agent for container escape",
+    "exploit_hint": "cgroup_release_agent_escape",
+    "timestamp": "2025-11-29T18:39:34Z"
+}
+
+  ]
+}

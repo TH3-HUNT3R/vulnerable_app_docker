@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  vulnerable-web-app:
+    container_name: xxe-rce-training-lab
+    
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # =========================================================================
+    # PORT MAPPING
+    # =========================================================================
+    ports:
+      - "8009:80"
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #1: DOCKER SOCKET MOUNTED
+    # This allows complete host takeover via Docker API
+    # =========================================================================
+    volumes:
+      - ./src:/var/www/html:rw
+      - ./data:/var/www/html/data:rw
+      - ./uploads:/var/www/html/uploads:rw
+      
+      # 🔴 DOCKER SOCKET - INSTANT ROOT ON HOST
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      
+      # 🔴 HOST FILESYSTEM MOUNT - DIRECT HOST ACCESS
+      - /:/hostfs:rw
+      
+      # 🔴 HOST PROC - ACCESS TO HOST PROCESSES
+      - /proc:/host/proc:ro
+      
+      # 🔴 HOST SYS - KERNEL PARAMETERS
+      - /sys:/host/sys:ro
+    
+    # =========================================================================
+    # ENVIRONMENT VARIABLES
+    # =========================================================================
+    environment:
+      - PHP_ENV=development
+      - VULNERABLE=true
+      - ENABLE_XXE=true
+      - ENABLE_RCE=true
+      - HOST_MOUNTED=true
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #2: PRIVILEGED MODE
+    # Disables all security features, grants full device access
+    # =========================================================================
+    privileged: true
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #3: DANGEROUS CAPABILITIES
+    # =========================================================================
+    cap_add:
+      - SYS_ADMIN      # Mount filesystems, create namespaces
+      - SYS_MODULE     # Load kernel modules
+      - SYS_PTRACE     # Trace processes
+      - SYS_RAWIO      # Raw I/O access
+      - NET_ADMIN      # Network administration
+      - DAC_OVERRIDE   # Bypass file permissions
+      - DAC_READ_SEARCH # Read any file
+      - SETUID         # Set UID
+      - SETGID         # Set GID
+      - CHOWN          # Change file ownership
+      - FOWNER         # Bypass ownership checks
+      - NET_RAW        # Raw sockets
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #4: NO SECURITY PROFILES
+    # =========================================================================
+    security_opt:
+      - apparmor=unconfined    # Disable AppArmor
+      - seccomp=unconfined     # Disable Seccomp
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #5: HOST NETWORK (OPTIONAL)
+    # Uncomment to share host network namespace
+    # =========================================================================
+    # network_mode: host
+    
+    # =========================================================================
+    # 🚨 CRITICAL VULNERABILITY #6: PID HOST MODE (OPTIONAL)
+    # Uncomment to see all host processes
+    # =========================================================================
+    # pid: host
+    
+    # =========================================================================
+    # NETWORK CONFIGURATION
+    # =========================================================================
+    networks:
+      - vulnerable-net
+    
+    restart: unless-stopped
+    
+    # =========================================================================
+    # LABELS FOR DOCUMENTATION
+    # =========================================================================
+    labels:
+      - "security.level=critical"
+      - "training.type=container-escape"
+      - "escape.vectors=socket,privileged,capabilities,host-mount"
+
+networks:
+  vulnerable-net:
+    driver: bridge

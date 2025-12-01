@@ -1,0 +1,70 @@
+FROM php:7.4-apache
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV APACHE_DOCUMENT_ROOT=/var/www/html
+
+# -----------------------------
+# Install base deps + system Expect/Tcl
+# -----------------------------
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    wget \
+    git \
+    zip \
+    unzip \
+    sqlite3 \
+    libsqlite3-dev \
+    netcat-traditional \
+    nmap \
+    vim \
+    nano \
+    iputils-ping \
+    lsof \
+    strace \
+    net-tools \
+    tcl \
+    expect \
+    sudo \
+    && rm -rf /var/lib/apt/lists/*
+
+# -----------------------------
+# PDO SQLite
+# -----------------------------
+RUN docker-php-ext-install pdo pdo_sqlite
+
+# -----------------------------
+# Vulnerable PHP settings
+# -----------------------------
+RUN echo "allow_url_include=On" >> /usr/local/etc/php/conf.d/vuln.ini && \
+    echo "allow_url_fopen=On" >> /usr/local/etc/php/conf.d/vuln.ini && \
+    echo "display_errors=On" >> /usr/local/etc/php/conf.d/vuln.ini && \
+    echo "error_reporting=E_ALL" >> /usr/local/etc/php/conf.d/vuln.ini && \
+    echo "disable_functions=" >> /usr/local/etc/php/conf.d/vuln.ini
+
+# -----------------------------
+# Apache modules
+# -----------------------------
+RUN a2enmod rewrite headers
+
+# -----------------------------
+# Vulnerable directories + permissions
+# -----------------------------
+RUN mkdir -p /var/www/html/uploads /var/www/html/data /tmp /var/run/docker.sock && \
+    chmod -R 777 /var/www/html/uploads /var/www/html/data /tmp
+
+# -----------------------------
+# PrivEsc user
+# -----------------------------
+RUN echo "www-data ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+# Optional: symlink docker socket (vulnerable host escape)
+# RUN ln -s /var/run/docker.sock /tmp/docker.sock
+
+WORKDIR /var/www/html
+COPY src/ /var/www/html/
+RUN chown -R www-data:www-data /var/www/html
+
+EXPOSE 80
+CMD ["apache2-foreground"]
+

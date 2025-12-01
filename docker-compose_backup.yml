@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  vulnerable-web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xxe-rce-training-lab
+    
+    # Port mapping
+    ports:
+      - "8009:80"
+    
+    # Volume mounts (for persistence and training scenarios)
+    volumes:
+      # Application code (for live editing during training)
+      - ./src:/var/www/html:rw
+      
+      # Database persistence
+      - ./data:/var/www/html/data:rw
+      
+      # Uploaded files persistence
+      - ./uploads:/var/www/html/uploads:rw
+      
+      # Container escape vector (INTENTIONAL for training)
+      # Uncomment for advanced container escape scenarios
+      # - /var/run/docker.sock:/var/run/docker.sock:rw
+      
+      # Host filesystem mount (INTENTIONAL vulnerability)
+      # Uncomment for privileged container escape training
+      # - /:/hostfs:ro
+    
+    # Environment variables
+    environment:
+      - PHP_ENV=development
+      - DB_TYPE=sqlite
+      - DB_PATH=/var/www/html/data/users.db
+      - UPLOAD_DIR=/var/www/html/uploads
+      - SESSION_LIFETIME=3600
+      
+      # Intentionally exposed for training
+      - VULNERABLE=true
+      - SECURITY_LEVEL=low
+      - ENABLE_XXE=true
+      - ENABLE_RCE=true
+    
+    # Security options (INTENTIONALLY PERMISSIVE)
+    security_opt:
+      - apparmor=unconfined
+      # Uncomment for no seccomp (advanced escape scenarios)
+      # - seccomp=unconfined
+    
+    # Capabilities (add dangerous caps for container escape training)
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN  # Uncomment for cgroup escape scenarios
+      # - SYS_MODULE  # Uncomment for kernel module loading
+      # - SYS_PTRACE  # Uncomment for process injection scenarios
+    
+    # Privileged mode (ONLY enable for advanced escape training)
+    # privileged: true
+    
+    # Network configuration
+    networks:
+      - vulnerable-net
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits (prevent training environment DoS)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    
+    # Labels for documentation
+    labels:
+      - "training.type=vulnerable-web-app"
+      - "training.vulnerability=xxe-rce"
+      - "training.level=advanced"
+      - "security.warning=intentionally-vulnerable"
+      - "container.escape=enabled"
+
+networks:
+  vulnerable-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+# Optional: Add a monitoring container
+  # monitoring:
+  #   image: nicolaka/netshoot
+  #   container_name: network-monitor
+  #   networks:
+  #     - vulnerable-net
+  #   command: tail -f /dev/null

